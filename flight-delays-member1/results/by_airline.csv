@@ -1,0 +1,15 @@
+airline,flights,delayed_percent,mean_delay,median_delay
+Hawaiian Airlines Inc.,76041,11.33,2.02,-2.0
+Alaska Airlines Inc.,171439,13.04,-0.98,-5.0
+Delta Air Lines Inc.,870275,13.56,0.19,-8.0
+American Airlines Inc.,712935,18.27,3.45,-6.0
+Skywest Airlines Inc.,576814,18.69,5.85,-4.0
+US Airways Inc.,194223,18.82,3.71,-4.0
+Southwest Airlines Co.,1242403,19.05,4.37,-4.0
+Virgin America,61248,19.23,4.74,-3.0
+Atlantic Southeast Airlines,554752,19.68,6.59,-4.0
+United Air Lines Inc.,507762,20.62,5.43,-6.0
+American Eagle Airlines Inc.,278791,21.72,6.46,-6.0
+JetBlue Airways,262042,22.58,6.68,-5.0
+Frontier Airlines Inc.,90090,26.16,12.5,-1.0
+Spirit Air Lines,115193,29.71,14.47,0.0

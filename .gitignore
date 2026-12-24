@@ -1,0 +1,5 @@
+# Too large for GitHub (592 MB, limit is 100 MB).
+# Download from https://www.kaggle.com/datasets/usdot/flight-delays (see HANDOFF.md)
+flights.csv
+
+__pycache__/

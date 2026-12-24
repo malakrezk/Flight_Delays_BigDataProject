@@ -1,0 +1,51 @@
+services:
+  namenode:
+    image: apache/hadoop:3.3.6
+    hostname: namenode
+    user: root
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9871:9870"
+      - "8021:8020"
+    env_file: ./hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: /hdfs/name
+    volumes:
+      - namenode_data:/hdfs
+      - ./data:/dataset:ro
+    networks: [bigdata]
+
+  datanode:
+    image: apache/hadoop:3.3.6
+    hostname: datanode
+    user: root
+    command: ["hdfs", "datanode"]
+    depends_on: [namenode]
+    restart: on-failure
+    env_file: ./hadoop.env
+    volumes:
+      - datanode_data:/hdfs
+    networks: [bigdata]
+
+  # Member 2: Spark container (local mode) on the same network as HDFS.
+  spark:
+    build: ./spark
+    image: flight-delays-spark:3.5.3
+    hostname: spark
+    user: root
+    command: ["sleep", "infinity"]
+    depends_on: [namenode, datanode]
+    ports:
+      - "4040:4040"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    networks: [bigdata]
+
+volumes:
+  namenode_data:
+  datanode_data:
+
+networks:
+  bigdata:
+    name: bigdata
